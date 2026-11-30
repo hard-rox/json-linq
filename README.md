@@ -10,7 +10,7 @@
 
 - Repository: https://github.com/hard-rox/json-linq
 - NuGet package: https://www.nuget.org/packages/JsonLinq
-- Supported target frameworks: `net8.0`, `net9.0`, `net10.0`
+- Supported target frameworks: `net8.0`, `net9.0`, `net10.0`, `net11.0`
 
 ## Installation
 

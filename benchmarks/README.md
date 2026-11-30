@@ -7,10 +7,12 @@ This directory contains BenchmarkDotNet-based performance benchmarks for JsonLin
 ### Quick Run (Development)
 
 ```bash
-dotnet run -p benchmarks/JsonLinq.Benchmarks/ -c Release
+dotnet run --project benchmarks/JsonLinq.Benchmarks/ -c Release -f net11.0
 ```
 
 This uses `ShortRun` configuration (3 warmups, 5 measurements) for quick feedback.
+
+The project targets `net10.0` and `net11.0`. Each benchmark runs on both runtimes, with .NET 10 as the baseline, so the summary includes a `Ratio` column comparing .NET 11 against .NET 10. Both runtimes must be installed.
 
 ### Full Run (CI)
 

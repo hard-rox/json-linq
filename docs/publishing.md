@@ -109,6 +109,7 @@ The package is multi-targeted and includes assets for:
 - `net8.0`
 - `net9.0`
 - `net10.0`
+- `net11.0`
 
 Publish steps only run for tag pushes. A manual `workflow_dispatch` on a branch
 builds and tests but **skips publishing** (there is no version to publish).

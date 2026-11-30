@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+### Highlights
+
+- Added `net11.0` target framework; `net8.0`, `net9.0`, and `net10.0` remain supported.
+- No public API changes.
+
+### Tooling and CI
+
+- CI installs .NET 8, 9, 10, and 11 SDKs and runs tests/coverage for `net11.0`.
+- Benchmarks multi-target `net10.0` and `net11.0` and compare both runtimes side by side (.NET 10 baseline).
+- BenchmarkDotNet updated to `0.16.0-preview.2` for .NET 11 runtime support (benchmarks only; not a package dependency).
+
 ## 1.0.0
 
 ### Highlights
