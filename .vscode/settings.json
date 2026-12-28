@@ -1,0 +1,8 @@
+{
+    "chat.promptFilesLocations": {
+        ".agents/prompts": true
+    },
+    "cSpell.words": [
+        "Linq"
+    ]
+}

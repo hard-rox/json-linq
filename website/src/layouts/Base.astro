@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/manrope';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { pages, url } from '../paths';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const current = (slug: string) => (Astro.url.pathname === url(`${slug}/`) ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Runs before first paint to avoid a flash of the other theme.
+      try {
+        const theme = localStorage.getItem('jsonlinq-color-scheme');
+        if (theme === 'light' || theme === 'dark') document.querySelector('meta[name="color-scheme"]').content = theme;
+      } catch {}
+    </script>
+    <meta name="description" content="JsonLinq: a fluent, LINQ-like query API over JSON data for .NET." />
+    <title>{title} | JsonLinq</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-page text-ink antialiased">
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-10 focus:bg-surface focus:p-3">
+      Skip to content
+    </a>
+    <header class="border-b border-line">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4">
+        <a class="py-1 text-xl font-extrabold tracking-tight" href={url()}>
+          Json<span class="text-muted">Linq</span><span class="text-accent" aria-hidden="true">.</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm font-semibold sm:gap-x-3">
+            {pages.slice(0, 3).map(([slug, label]) => (
+              <li>
+                <a class="nav-link" href={url(`${slug}/`)} aria-current={current(slug)}>{label}</a>
+              </li>
+            ))}
+            <li class="max-sm:hidden"><a class="btn btn-outline btn-small" href="https://github.com/hard-rox/json-linq">GitHub</a></li>
+            <li><ThemeToggle /></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="mt-auto border-t border-line">
+      <div class="wrap flex flex-wrap justify-between gap-4 py-8 text-sm text-muted">
+        <p>MIT licensed. These docs follow the <code>main</code> branch and may describe unreleased changes.</p>
+        <ul class="flex flex-wrap gap-x-5 gap-y-2">
+          {pages.slice(3).map(([slug, label]) => (
+            <li><a class="nav-link" href={url(`${slug}/`)} aria-current={current(slug)}>{label}</a></li>
+          ))}
+          <li><a class="nav-link" href="https://github.com/hard-rox/json-linq">GitHub</a></li>
+          <li><a class="nav-link" href="https://www.nuget.org/packages/JsonLinq">NuGet</a></li>
+          <li><a class="nav-link" href="https://github.com/hard-rox/json-linq/issues">Issues</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

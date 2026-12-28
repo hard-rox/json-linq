@@ -1,0 +1,173 @@
+---
+import { Code } from 'astro:components';
+import { codeGroup, codeThemes } from '../code.mjs';
+import CopyCommand from '../components/CopyCommand.astro';
+import QueryDemo from '../components/QueryDemo.astro';
+import Base from '../layouts/Base.astro';
+import { url } from '../paths';
+
+const stats = [
+  ['.NET 8–11', 'supported target frameworks'],
+  ['0', 'third-party runtime dependencies'],
+  ['1', 'query class to learn'],
+  ['MIT', 'licensed, open source'],
+];
+
+const methods = [
+  ['From', 'from'],
+  ['Where', 'where'],
+  ['OrderBy', 'orderby-and-orderbydescending'],
+  ['GroupBy', 'groupby'],
+  ['Select', 'select'],
+  ['Distinct', 'distinct'],
+  ['Chunk', 'chunk'],
+  ['Take', 'take-and-skip'],
+  ['Sum', 'sum-average-min-and-max'],
+  ['FirstOrDefault', 'firstordefault-and-lastordefault'],
+];
+
+const steps = [
+  ['Load', 'Parse · ParseFile', 'Read JSON from a string or a file, synchronously or with await.'],
+  ['Scope', 'From("a.b")', 'Point at an array or object with a dot-separated path.'],
+  ['Shape', 'Where · OrderBy · Select', 'Filter, sort, group and project. Each call returns a new query.'],
+  ['Read', 'ToList · Sum · Count', 'Get nodes back, or reduce them to a number.'],
+];
+
+const features = [
+  {
+    title: 'For writing queries',
+    items: [
+      ['LINQ names', 'Where, OrderBy, Average and SingleOrDefault are called what you expect.'],
+      ['Dot paths', 'Reach nested values and array items with paths like employees.0.address.city.'],
+      ['Typed reads', 'Value<T> and ValueAt<T> return default for a missing or mismatched value.'],
+      ['Grouping and chunking', 'Turn a flat array into keyed groups or fixed-size pages.'],
+    ],
+  },
+  {
+    title: 'For relying on them',
+    items: [
+      ['Immutable queries', 'Branch from one query as often as you like without affecting the others.'],
+      ['Plain JsonNode results', 'Results are System.Text.Json nodes, so they work with the rest of your code.'],
+      ['Specific exceptions', 'Invalid JSON and invalid paths throw types you can catch.'],
+      ['No model classes', 'Query documents whose shape you only know at run time.'],
+    ],
+  },
+];
+
+const questions = [
+  ['Does a query change my JSON?', 'No query method changes it. Returned nodes can point into the parsed document, so call DeepClone() before editing one.'],
+  ['What if a path does not exist?', 'Find returns null. From returns a query holding one null item, so Exists() is still true.'],
+  ['Are values converted between types?', 'No. Reading the string "5" as int returns 0. Use a nullable type such as int? to spot missing values.'],
+  ['Do aggregates fail on an empty result?', 'No. Sum, Average, Min and Max return 0, so check Exists() or Count() first if that matters.'],
+];
+
+const query = `using JsonLinq;
+
+decimal total = JsonQuery.ParseFile("data.json")
+    .From("employees")
+    .Where(e => e.Value<string>("department") == "Engineering")
+    .Sum("salary");`;
+---
+
+<Base title="LINQ-style queries for JSON">
+  <main id="content" tabindex="-1">
+    <div class="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:py-20">
+      <div>
+        <p class="flex flex-wrap items-center gap-3 font-bold">
+          JsonLinq <span class="rounded-full border border-line-strong px-3 py-0.5 text-xs text-accent">for .NET</span>
+        </p>
+        <h1 class="display mt-4">Query JSON <span class="text-accent">like LINQ</span>, without models.</h1>
+        <p class="mt-6 max-w-xl text-lg text-muted">
+          A small, fluent and immutable query API over <code>System.Text.Json.Nodes</code>. Filter, sort, group and total JSON in one chain.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn btn-primary" href={url('getting-started/')}>Get started</a>
+          <a class="btn btn-outline" href={url('api-reference/')}>API reference</a>
+          <a class="link" href={url('examples/')}>Browse examples</a>
+        </div>
+      </div>
+      <QueryDemo />
+    </div>
+
+    <div class="wrap">
+      <ul class="grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map(([value, label]) => (
+          <li class="stat">
+            <p class="text-3xl font-extrabold tracking-tight">{value}</p>
+            <p class="mt-1 text-sm text-muted">{label}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 py-6">
+        <p class="text-sm text-muted">Methods you already know</p>
+        <ul class="flex flex-wrap gap-2">
+          {methods.map(([name, anchor]) => (
+            <li><a class="chip" href={url(`api-reference/#${anchor}`)}>{name}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <section class="wrap section" aria-labelledby="pipeline">
+      <div class="section-head">
+        <h2 id="pipeline" class="section-title">Parse the document. <span>Chain what you need.</span></h2>
+        <p class="text-muted">
+          Every query follows the same four steps. <a class="link" href={url('getting-started/')}>Read the usage guide</a>
+        </p>
+      </div>
+      <ol class="mt-10 grid gap-6 border-t-2 border-accent/50 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([name, code, text]) => (
+          <li class="pt-5">
+            <h3 class="font-bold">{name}</h3>
+            <p class="mt-1 font-mono text-sm text-accent">{code}</p>
+            <p class="mt-3 text-sm text-muted">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="wrap section" aria-labelledby="features">
+      <h2 id="features" class="section-title">Familiar to write. <span>Predictable to run.</span></h2>
+      <div class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+        {features.map((group) => (
+          <div>
+            <h3 class="border-b border-line-strong pb-4 font-bold text-accent">{group.title}</h3>
+            <ul>
+              {group.items.map(([name, text]) => (
+                <li class="border-b border-line py-4">
+                  <p class="font-bold">{name}</p>
+                  <p class="mt-1 text-muted">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="start">
+      <div class="section-head">
+        <h2 id="start" class="section-title">Add the package. <span>Write one query.</span></h2>
+        <p class="text-muted">
+          Install from NuGet, then point JsonLinq at your data. <a class="link" href={url('examples/')}>See more examples</a>
+        </p>
+      </div>
+      <div class="card mt-10 space-y-4 p-5">
+        <CopyCommand command="dotnet add package JsonLinq" />
+        <Code code={query} lang="csharp" themes={codeThemes} defaultColor="light-dark()" transformers={[codeGroup]} />
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="questions">
+      <h2 id="questions" class="section-title">Questions</h2>
+      <div class="mt-8 border-t border-line">
+        {questions.map(([question, answer]) => (
+          <details class="border-b border-line">
+            <summary class="cursor-pointer py-4 font-bold">{question}</summary>
+            <p class="max-w-2xl pb-5 text-muted">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>
