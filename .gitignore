@@ -28,3 +28,8 @@ Thumbs.db
 .env.*
 
 benchmarks/JsonLinq.Benchmarks/.bdn/
+
+# Website
+website/node_modules/
+website/dist/
+website/.astro/

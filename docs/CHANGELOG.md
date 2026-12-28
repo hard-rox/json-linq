@@ -27,8 +27,8 @@
 - Filtering is predicate-based: `Where(Func<JsonNode?, bool>)`.
 - There is no `OrWhere`; combine predicates with `||` or merge result sets manually.
 - Preferred value access inside predicates uses extension helpers:
-	- `Value<T>(key)`
-	- `ValueAt<T>(path)`
+  - `Value<T>(key)`
+  - `ValueAt<T>(path)`
 
 ### Tooling and CI
 

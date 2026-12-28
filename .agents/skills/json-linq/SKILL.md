@@ -10,20 +10,19 @@ user-invocable: false
 
 ```
 src/JsonLinq/
-  Core/
-    JsonQuery.cs          # Single fluent API class — all query methods live here
-  Extensions/
-    JsonNodeExtensions.cs # Value<T>(key) and ValueAt<T>(path) extension methods on JsonNode? — namespace JsonLinq (same as JsonQuery)
-    LinqExtensions.cs     # (currently empty shell)
+  JsonQuery.cs            # Fluent API class: Parse factories and all query methods
+  JsonNodeExtensions.cs   # Value<T>(key) and ValueAt<T>(path) on JsonNode? (namespace JsonLinq)
+  GlobalUsings.cs         # global using System.Collections.ObjectModel, System.Text.Json, System.Text.Json.Nodes
   Utilities/
     PathResolver.cs       # Dot-notated path resolution: "employees.0.address.city"
-    JsonValueHelper.cs    # ToComparable() — used for sort and group-by
+    JsonValueHelper.cs    # ToComparable(), used for sort and group-by
     JsonParser.cs         # Wraps System.Text.Json parsing + file I/O
   Exceptions/
     JsonQueryException.cs
     InvalidPathException.cs
-  JsonLinq.cs             # Public static factory: Parse(), ParseFile(), ParseFileAsync()
-  GlobalUsings.cs         # global using System.Collections.ObjectModel, System.Text.Json, System.Text.Json.Nodes
+
+docs/                     # Markdown docs, also the website content
+website/                  # Astro + Tailwind docs site (see DEVELOPMENT.md)
 
 tests/JsonLinq.Tests/
   Unit/
@@ -71,7 +70,7 @@ private JsonQuery(JsonNode root, IReadOnlyList<JsonNode?> scope, IReadOnlyList<J
 2. Use `_result.Something().ToList().AsReadOnly()` for the new result
 3. Pass `_root` and `_scope` unchanged unless the method resets scope (like `From` and `GroupBy` do)
 4. Add private static helpers at the bottom of the class if needed
-5. Follow C# LINQ naming exactly (see `.github/copilot-instructions.md`)
+5. Follow C# LINQ naming exactly (see [AGENTS.md](../../../AGENTS.md))
 
 ```csharp
 public JsonQuery Reverse()

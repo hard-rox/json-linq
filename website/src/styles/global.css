@@ -1,0 +1,356 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+:root {
+  color-scheme: light dark;
+
+  /* The meta element holds the visitor's choice; see ThemeToggle.astro. */
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  --page: light-dark(#fbfaff, #0f0d17);
+  --surface: light-dark(#f2effc, #171424);
+  --well: light-dark(#ffffff, #0a0911);
+  --ink: light-dark(#17132a, #f1effa);
+  --muted: light-dark(#57516e, #a9a3c2);
+  --line: light-dark(#e0daf3, #2b2740);
+  --line-strong: light-dark(#8a7fb8, #5d5588);
+  --accent: light-dark(#512bd4, #b4a1ff);
+  accent-color: var(--accent);
+  scrollbar-color: var(--line-strong) var(--page);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  body,
+  code,
+  pre {
+    font-size-adjust: from-font;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .display {
+    font-size: clamp(2.25rem, 1.25rem + 3.75vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .section {
+    padding-block-start: 5rem;
+
+    &:last-child {
+      padding-block-end: 5rem;
+    }
+  }
+
+  .section-head {
+    display: grid;
+    align-items: end;
+    gap: 1.5rem;
+
+    @media (width >= 48rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+
+    span {
+      display: block;
+      color: var(--muted);
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--page);
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+  }
+
+  .btn-outline {
+    border-color: var(--line-strong);
+    color: var(--ink);
+
+    &:hover {
+      border-color: var(--accent);
+    }
+  }
+
+  .btn-small {
+    min-height: 2.25rem;
+    padding-inline: 0.875rem;
+  }
+
+  .theme-toggle {
+    padding-inline: 0.625rem;
+  }
+
+  /* Shows the icon and label for the theme the button switches to. */
+  .when-dark {
+    display: none;
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='dark']) {
+    .when-dark {
+      display: contents;
+    }
+    .when-light {
+      display: none;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:has(> head > meta[name='color-scheme'][content='light dark']) {
+      .when-dark {
+        display: contents;
+      }
+      .when-light {
+        display: none;
+      }
+    }
+  }
+
+  .link {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.3em;
+
+    &:hover {
+      text-decoration-color: var(--accent);
+    }
+  }
+
+  .nav-link {
+    display: inline-block;
+    padding: 0.25rem;
+    color: var(--muted);
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[aria-current='page'] {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.4em;
+    }
+  }
+
+  .side-link {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    color: var(--muted);
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[aria-current='page'] {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+    }
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+  }
+
+  .stat {
+    padding-block: 1.75rem;
+    border-block-start: 1px solid var(--line);
+
+    &:first-child {
+      border-block-start: 0;
+    }
+
+    @media (width >= 40rem) {
+      &:nth-child(2) {
+        border-block-start: 0;
+      }
+
+      &:nth-child(even) {
+        padding-inline-start: 1.5rem;
+        border-inline-start: 1px solid var(--line);
+      }
+    }
+
+    @media (width >= 64rem) {
+      border-block-start: 0;
+
+      &:not(:first-child) {
+        padding-inline-start: 1.5rem;
+        border-inline-start: 1px solid var(--line);
+      }
+    }
+  }
+
+  .choice {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:has(:checked) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--page);
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (forced-colors: active) {
+      &:has(:checked) {
+        outline: 2px solid Highlight;
+      }
+    }
+  }
+
+  /* Panels share one cell so switching queries never changes the height. */
+  .demo-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @supports selector(:has(*)) {
+    .demo-panel {
+      grid-area: 1 / 1;
+      visibility: hidden;
+    }
+
+    .demo:has(#q-sum:checked) [data-query='q-sum'],
+    .demo:has(#q-sort:checked) [data-query='q-sort'],
+    .demo:has(#q-group:checked) [data-query='q-group'],
+    .demo:has(#q-select:checked) [data-query='q-select'] {
+      visibility: visible;
+    }
+  }
+
+  .astro-code,
+  .result {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    /* Shiki sets its background inline. */
+    background: var(--well) !important;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+
+  .result {
+    color: var(--accent);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.prose {
+  --tw-prose-body: var(--muted);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-code: var(--ink);
+  --tw-prose-bullets: var(--line-strong);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-hr: var(--line);
+  overflow-wrap: break-word;
+
+  h1 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    padding-block-start: 1.5em;
+    border-block-start: 1px solid var(--line);
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.3em;
+  }
+
+  :not(pre) > code {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  code::before,
+  code::after {
+    content: none;
+  }
+}

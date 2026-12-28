@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Docs from '../layouts/Docs.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+const title = headings.find((heading) => heading.depth === 1)?.text ?? doc.id;
+// Other pages repeat their sub-headings, which would give ambiguous links.
+const maxDepth = doc.id === 'api-reference' ? 3 : 2;
+---
+
+<Docs title={title} headings={headings.filter((heading) => heading.depth > 1 && heading.depth <= maxDepth)}>
+  <Content />
+</Docs>

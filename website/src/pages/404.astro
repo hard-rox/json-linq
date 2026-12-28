@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../paths';
+---
+
+<Base title="Page not found">
+  <main id="content" tabindex="-1" class="wrap py-24">
+    <h1 class="display">Page not found</h1>
+    <p class="mt-8"><a class="btn btn-primary" href={url()}>Return home</a></p>
+  </main>
+</Base>

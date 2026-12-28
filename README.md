@@ -8,6 +8,7 @@
 ![Contributors](https://img.shields.io/github/contributors/hard-rox/json-linq)
 ![Downloads](https://img.shields.io/nuget/dt/JsonLinq)
 
+- Documentation: https://hard-rox.github.io/json-linq/
 - Repository: https://github.com/hard-rox/json-linq
 - NuGet package: https://www.nuget.org/packages/JsonLinq
 - Supported target frameworks: `net8.0`, `net9.0`, `net10.0`, `net11.0`
@@ -173,7 +174,7 @@ Alias for `Find(path)`. See [`Find`](#findpath).
 
 * `predicate` — `Func<JsonNode?, bool>` — a lambda that receives each item and returns `true` to keep it.
 
-Filters the current working set. Use the [`Value<T>(key)`](#valuetkey--valueatpath-extension-methods) and [`ValueAt<T>(path)`](#valuetkey--valueatpath-extension-methods) extension methods inside the predicate to read field values with automatic type conversion.
+Filters the current working set. Use the [`Value<T>(key)`](#valuetkey--valueatpath-extension-methods) and [`ValueAt<T>(path)`](#valuetkey--valueatpath-extension-methods) extension methods inside the predicate to read typed field values. There is no conversion between JSON kinds; a mismatch returns `default`.
 
 Multiple `Where` calls are AND-ed together.
 

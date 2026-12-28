@@ -1,0 +1,48 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Toc from '../components/Toc.astro';
+import { pages, url } from '../paths';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  headings: MarkdownHeading[];
+}
+
+const { title, headings } = Astro.props;
+---
+
+<Base title={title}>
+  <div class="wrap grid grid-cols-[minmax(0,1fr)] gap-10 py-10 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[12rem_minmax(0,1fr)_14rem]">
+    <nav aria-label="Documentation" class="hidden lg:block">
+      <ul class="sticky top-6 space-y-1 text-sm">
+        {pages.map(([slug, label]) => (
+          <li>
+            <a class="side-link" href={url(`${slug}/`)} aria-current={Astro.url.pathname === url(`${slug}/`) ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <main id="content" tabindex="-1" class="min-w-0">
+      {headings.length > 0 && (
+        <details class="mb-8 rounded-lg border border-line bg-surface px-4 py-3 xl:hidden">
+          <summary class="cursor-pointer text-sm font-semibold">On this page</summary>
+          <Toc headings={headings} />
+        </details>
+      )}
+      <article class="prose max-w-3xl">
+        <slot />
+      </article>
+    </main>
+    {headings.length > 0 && (
+      <aside class="hidden xl:block">
+        <nav aria-label="On this page" class="sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto p-1">
+          <p class="mb-2 text-sm font-semibold text-accent">On this page</p>
+          <Toc headings={headings} />
+        </nav>
+      </aside>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  command: string;
+}
+
+const { command } = Astro.props;
+---
+
+<div class="flex items-center gap-3 rounded-lg border border-line bg-page py-2 ps-4 pe-2">
+  <code id="install-command" class="min-w-0 flex-1 text-sm break-words">{command}</code>
+  <span class="text-xs text-accent" role="status"></span>
+  <button type="button" class="btn btn-outline btn-small" command="--copy" commandfor="install-command" hidden>
+    Copy<span class="sr-only"> install command</span>
+  </button>
+</div>
+
+<script src="../scripts/copy-command.ts"></script>
